@@ -1,0 +1,19 @@
+import requests
+
+# 1 - API JsonPlaceholder
+url = 'https://jsonplaceholder.typicode.com/posts/1'
+
+# 2 - Requisição GET
+response = requests.get(url)
+print(response)
+print(response.status_code)
+
+# 3 - Exemplo de Tratamento 
+if response.status_code == 200 :
+    print('Código de Sucesso foi retornado')
+else :
+    print('A requisição não foi processada corretamente')
+
+# 4 - Pegar os dados
+response_json = response.json()
+print(response_json)
